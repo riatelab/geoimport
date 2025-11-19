@@ -1,6 +1,7 @@
 # geoimport
 
 <a href="https://www.npmjs.com/package/geoimport"><img src="https://img.shields.io/npm/v/geoimport" /></a>
+<a href="https://www.npmjs.com/package/geoimport"><img src="https://img.shields.io/npm/l/geoimport" /></a>
 
 ![](./geoimport-logo.png)
 
