@@ -30,4 +30,17 @@ QUnit.module('fromTable', (hooks) => {
     );
     assert.equal(res.size, 3291, 'Resulting File has correct size');
   });
+
+  QUnit.test('to Parquet file', async (assert) => {
+    await loadLib();
+
+    const res = await geoimport.fromTable(table, 'Parquet');
+    assert.equal(res.toString(), '[object File]', 'Result is a File');
+    assert.equal(
+      res.type,
+      'application/octet-stream',
+      'Resulting File has correct mime type',
+    );
+    assert.equal(res.size, 1022, 'Resulting File has correct size');
+  });
 });
