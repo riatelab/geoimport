@@ -129,6 +129,16 @@ const fromGeoJSON = async (
     return new File([blob], `${layerName}.${extension}`, { type: blob.type });
   }
 
+  if (format === 'Parquet') {
+    // For Parquet, we return the binary file, as blob
+    const output = await gdal!.ogr2ogr(input.datasets[0], options);
+    const bytes = await gdal!.getFileBytes(output);
+    await gdal!.close(input as never);
+    cleanFolder(['/input', '/output']);
+    const blob = new Blob([bytes], { type: 'application/octet-stream' });
+    return new File([blob], `${layerName}.parquet`, { type: blob.type });
+  }
+
   throw new GeoImportError('Unsupported format!'); // This should never happen
 };
 

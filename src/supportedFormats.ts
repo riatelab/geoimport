@@ -5,9 +5,10 @@ export type SupportedVectorFormat =
   | 'GML'
   | 'GPKG'
   | 'GPX'
-  | 'FlatGeobuf';
+  | 'FlatGeobuf'
+  | 'Parquet';
 
-export type SupportedTabularFormat = 'ODS' | 'XLSX';
+export type SupportedTabularFormat = 'ODS' | 'XLSX' | 'Parquet';
 
 export const supportedVectorFormats = [
   'TopoJSON',
@@ -17,6 +18,7 @@ export const supportedVectorFormats = [
   'GPKG',
   'GPX',
   'FlatGeobuf',
+  'Parquet',
 ];
 
-export const supportedTabularFormats = ['ODS', 'XLSX'];
+export const supportedTabularFormats = ['ODS', 'XLSX', 'Parquet'];
