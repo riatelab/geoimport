@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add support for Parquet format (both reading and writing).
+- Add support for GDAL's layer creation options in `fromGeoJSON()` and `fromTable()` functions.
+
 ## 0.7.0 (2025-05-05)
 
 - Fix error when initializing the library with `useWorker: true` (introduced in 0.5.0 when improving error handling).
