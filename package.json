@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@json2csv/plainjs": "^7.0.6",
-    "gdal3.js": "^2.8.1",
+    "gdal3.js": "https://github.com/mthh/gdal3.js/releases/download/v2.8.1-gdal3.13.4.1/gdal3.js-2.8.1-gdal3.13.4.1.tgz",
     "jszip": "^3.10.1",
     "topojson-client": "^3.1.0",
     "topojson-server": "^3.0.1"
@@ -47,6 +47,7 @@
     "@rollup/plugin-commonjs": "^28.0.3",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.4.0",
     "@types/geojson": "^7946.0.16",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-server": "^3.0.4",
@@ -58,7 +59,6 @@
     "qunit": "^2.24.1",
     "rollup": "^4.40.2",
     "rollup-plugin-copy": "^3.5.0",
-    "rollup-plugin-typescript2": "^0.36.0",
     "typedoc": "^0.28.4",
     "typedoc-plugin-missing-exports": "^4.0.0",
     "typescript": "^5.8.2",

@@ -10,7 +10,7 @@ import extractZipContent from './zip';
 /**
  * Options for the `toGeoJSON` function.
  */
-type ToGeoJSONOptions = {
+export type ToGeoJSONOptions = {
   /**
    * The name of the layer to extract (only for formats that can contain multiple layers
    * such as GeoPackage or TopoJSON). If the input dataset contains multiples layers
