@@ -41,12 +41,14 @@ Supported geospatial formats include:
 - KML
 - GPX
 - FlatGeobuf
+- GeoParquet
 
 Supported tabular formats include:
 
 - CSV
 - ODS
 - XLSX
+- Parquet
 
 ## Installation
 
@@ -71,6 +73,7 @@ The first thing to do is to initialize the library. This is done by calling the 
 to find the gdal3.js `data` and `wasm` files, and to specify whether to use a web worker or not.
 
 The `init` function takes an object with the following properties:
+
 - `path`: The path to the directory containing the gdal3.js files. This is required if the files aren't located in the
   `./static` directory relative to the `geoimport` JavaScript or if you are using `geoimport` from a CDN.
   If you prefer to specify each file individually, you can use the `paths` property instead (see below, this can
@@ -124,11 +127,10 @@ geoimport.init({
   path: 'https://cdn.jsdelivr.net/npm/geoimport@latest/dist/static/',
   useWorker: false,
 });
-
 ```
 
 If you installed the library using `npm` (or another similar package manager) and you are using a bundler like Vite,
-you can use it like the following  and Vite will take care of bundling the files for you:
+you can use it like the following and Vite will take care of bundling the files for you:
 
 ```js
 import { init, toGeoJSON, fromGeoJSON } from 'geoimport';
