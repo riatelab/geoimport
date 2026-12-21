@@ -21,6 +21,7 @@ import {
  * values: 'TopoJSON', 'ESRI Shapefile', 'KML', 'GML', 'GPKG', 'GPX' and 'FlatGeoBuf').
  * @param {string} [crs="EPSG:4326"] - The CRS (Coordinate Reference System) to use for the output file
  * (can be a EPSG code, a PROJ string or a WKT string).
+ * @param {string[]} [lco=[]] - The layer creation options to pass to ogr2ogr (see the GDAL documentation for more details).
  * @returns {Promise<string | File>} The resulting layer, either as a String for textual formats
  * (TopoJSON, KML, GML and GPX) or as a File for binary formats (ESRI Shapefile, GPKG, FlatGeobuf).
  * @throws {Error} - If the format is not supported or if there is an error while creating resulting file.
@@ -30,6 +31,7 @@ const fromGeoJSON = async (
   layerName: string,
   format: SupportedVectorFormat,
   crs: string = 'EPSG:4326',
+  lco: string[] = [],
 ): Promise<string | File> => {
   // Check the various parameters
   if (!supportedVectorFormats.includes(format)) {
@@ -53,18 +55,33 @@ const fromGeoJSON = async (
   const inputFile = new File([JSON.stringify(layer)], `${layerName}.geojson`, {
     type: 'application/geo+json',
   });
+
   // Open the GeoJSON file
   const input = await gdal!.open(inputFile);
+
   // Set the options for the conversion
   const options = ['-f', format];
-  if (format === 'ESRI Shapefile') {
+  if (
+    format === 'ESRI Shapefile'
+    || format === 'GPKG'
+    || format === 'FlatGeobuf'
+    || format === 'GML'
+    || format === 'Parquet'
+  ) {
     options.push('-t_srs', crs);
-    options.push('-lco', 'ENCODING=UTF-8');
   } else if (format === 'GPX') {
     options.push('-dsco', 'GPX_USE_EXTENSIONS=YES');
-  } else if (format === 'GPKG' || format === 'FlatGeobuf' || format === 'GML') {
-    options.push('-t_srs', crs);
   }
+
+  // Handle the layer creation options (lco) for specific formats
+  // (and use UTF-8 encoding for ESRI Shapefile if not specified)
+  if (
+    format === 'ESRI Shapefile'
+    && !lco.some((opt) => opt.startsWith('ENCODING='))
+  ) {
+    lco.push('ENCODING=UTF-8');
+  }
+  options.push(...lco.map((opt) => ['-lco', opt]).flat());
 
   // Try to convert the GeoJSON to the requested format
   let output;
