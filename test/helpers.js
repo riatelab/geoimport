@@ -38,19 +38,19 @@ const fc1_kml = `<?xml version="1.0" encoding="utf-8" ?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document id="root_doc">
 <Schema name="layer" id="layer">
-\t<SimpleField name="prop" type="string"></SimpleField>
+	<SimpleField name="prop" type="string"></SimpleField>
 </Schema>
 <Folder><name>layer</name>
-  <Placemark>
-\t<ExtendedData><SchemaData schemaUrl="#layer">
-\t\t<SimpleData name="prop">foo</SimpleData>
-\t</SchemaData></ExtendedData>
+  <Placemark id="layer.1">
+	<ExtendedData><SchemaData schemaUrl="#layer">
+		<SimpleData name="prop">foo</SimpleData>
+	</SchemaData></ExtendedData>
       <Point><coordinates>1,1</coordinates></Point>
   </Placemark>
-  <Placemark>
-\t<ExtendedData><SchemaData schemaUrl="#layer">
-\t\t<SimpleData name="prop">bar</SimpleData>
-\t</SchemaData></ExtendedData>
+  <Placemark id="layer.2">
+	<ExtendedData><SchemaData schemaUrl="#layer">
+		<SimpleData name="prop">bar</SimpleData>
+	</SchemaData></ExtendedData>
       <Point><coordinates>5,5</coordinates></Point>
   </Placemark>
 </Folder>
@@ -83,7 +83,7 @@ const fc1_gml = `<?xml version="1.0" encoding="utf-8" ?>
 `;
 
 const fc1_gpx = `<?xml version="1.0"?>
-<gpx version="1.1" creator="GDAL 3.8.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ogr="http://osgeo.org/gdal" xmlns="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<gpx version="1.1" creator="GDAL 3.13.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ogr="http://osgeo.org/gdal" xmlns="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
 <metadata>
 <bounds minlat="1.000000000000000" minlon="1.000000000000000" maxlat="5.000000000000000" maxlon="5.000000000000000"/>                                           
 </metadata>

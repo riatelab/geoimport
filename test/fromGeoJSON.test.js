@@ -64,10 +64,27 @@ QUnit.module('fromGeoJSON', (hooks) => {
     assert.equal(res.size, 1344, 'Resulting File has correct size');
   });
 
+  QUnit.test('to Parquet', async (assert) => {
+    const PARQUET_CODECS = ['SNAPPY', 'ZSTD', 'GZIP'];
+
+    for (const codec of PARQUET_CODECS) {
+      await loadLib();
+      const res = await geoimport.fromGeoJSON(fc1, 'layer', 'Parquet');
+
+      assert.equal(res.toString(), '[object File]', 'Result is a File');
+      assert.equal(
+        res.type,
+        'application/octet-stream',
+        'Resulting File has a mime type',
+      );
+      assert.equal(res.size, 2908, 'Resulting File has correct size');
+    }
+  });
+
   QUnit.test('to unsupported format', async (assert) => {
     await loadLib();
     await assert.rejects(
-      geoimport.fromGeoJSON(fc1, 'layer', 'Parquet'),
+      geoimport.fromGeoJSON(fc1, 'layer', 'FakeFormat'),
       'An error is thrown when the format is not supported',
     );
   });
