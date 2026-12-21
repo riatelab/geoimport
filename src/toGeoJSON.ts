@@ -101,9 +101,7 @@ const toGeoJSON = async (
     fileOrFiles = await extractZipContent(fileOrFiles);
   }
 
-  fileOrFiles = fileOrFiles as File | FileList;
-
-  const input = await gdal!.open(fileOrFiles);
+  const input = await gdal!.open(fileOrFiles as File | FileList);
   const opts = ['-f', 'GeoJSON', '-t_srs', 'EPSG:4326'];
   opts.push(
     '-lco',
