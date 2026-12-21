@@ -16,12 +16,15 @@ import {
  * @param {Record<string, unknown>[]} table - The data to convert.
  * @param {SupportedTabularFormat} format - The format to convert to (among the following
  * values: 'ODS' and 'XLSX').
+ * @param {string[]} [lco=[]] - The layer creation options to pass to ogr2ogr
+ * (see the GDAL documentation for more details).
  * @returns {Promise<File>} - The resulting File.
  * @throws {Error} - If the format is not supported or if there is an error while creating resulting file.
  */
 const fromTable = async (
   table: Record<string, unknown>[],
   format: SupportedTabularFormat,
+  lco: string[] = [],
 ): Promise<File> => {
   // Check the various parameters
   if (!supportedTabularFormats.includes(format)) {
@@ -35,6 +38,8 @@ const fromTable = async (
   const input = await gdal!.open(csvFile);
   // Options for ogr2ogr
   const options = ['-f', format];
+  // Layer creation options for ogr2ogr
+  options.push(...lco.map((opt) => ['-lco', opt]).flat());
   // Actually convert the CSV to the requested format
   let bytes;
   try {
@@ -53,8 +58,11 @@ const fromTable = async (
   const mimeType =
     format === 'ODS'
       ? 'application/vnd.oasis.opendocument.spreadsheet'
-      : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-  const extension = format === 'ODS' ? 'ods' : 'xlsx';
+      : format === 'XLSX'
+        ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        : 'application/octet-stream';
+  const extension =
+    format === 'ODS' ? 'ods' : format === 'XLSX' ? 'xlsx' : 'parquet';
   const blob = new Blob([bytes], { type: mimeType });
   return new File([blob], `file.${extension}`, { type: blob.type });
 };
