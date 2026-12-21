@@ -65,20 +65,52 @@ QUnit.module('fromGeoJSON', (hooks) => {
   });
 
   QUnit.test('to Parquet', async (assert) => {
-    const PARQUET_CODECS = ['SNAPPY', 'ZSTD', 'GZIP'];
-
-    for (const codec of PARQUET_CODECS) {
-      await loadLib();
-      const res = await geoimport.fromGeoJSON(fc1, 'layer', 'Parquet');
-
+    await loadLib();
+    const PARQUET_CODECS = [
+      'UNCOMPRESSED',
+      'NONE',
+      'SNAPPY',
+      'ZSTD',
+      'GZIP',
+      'LZ4_RAW',
+    ];
+    const SIZES = {
+      UNCOMPRESSED: 2959,
+      NONE: 2951,
+      SNAPPY: 2958,
+      ZSTD: 3039,
+      GZIP: 3164,
+      LZ4_RAW: 2946,
+      'no-compression-in-lco': 2908,
+    };
+    const checkResult = (res, codec) => {
       assert.equal(res.toString(), '[object File]', 'Result is a File');
       assert.equal(
         res.type,
         'application/octet-stream',
         'Resulting File has a mime type',
       );
-      assert.equal(res.size, 2908, 'Resulting File has correct size');
+      assert.equal(res.size, SIZES[codec], 'Resulting File has correct size');
+    };
+    for (const codec of PARQUET_CODECS) {
+      const res = await geoimport.fromGeoJSON(
+        fc1,
+        'layer',
+        'Parquet',
+        'EPSG:4326',
+        [`COMPRESSION=${codec}`],
+      );
+
+      checkResult(res, codec);
     }
+
+    const res = await geoimport.fromGeoJSON(
+      fc1,
+      'layer',
+      'Parquet',
+      'EPSG:4326',
+    );
+    checkResult(res, 'no-compression-in-lco');
   });
 
   QUnit.test('to unsupported format', async (assert) => {
