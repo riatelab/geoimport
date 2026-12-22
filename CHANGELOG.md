@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add support for Parquet format (both reading and writing).
+- Add support for (Geo)Parquet format (both reading and writing).
 - Add support for GDAL's layer creation options in `fromGeoJSON()` and `fromTable()` functions.
 
 ## 0.7.0 (2025-05-05)
