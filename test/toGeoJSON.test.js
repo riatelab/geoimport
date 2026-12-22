@@ -239,4 +239,40 @@ QUnit.module('toGeoJSON', (hooks) => {
       'Feature 2 has the correct coordinates',
     );
   });
+
+  QUnit.test('from GeoParquet (round-trip)', async (assert) => {
+    await loadLib();
+
+    // Start by creating a GeoParquet file from GeoJSON
+    const gpqt = await geoimport.fromGeoJSON(
+      fc1,
+      'layer',
+      'Parquet',
+      'EPSG:4326',
+    );
+
+    // Then convert it back to GeoJSON
+    const res = await geoimport.toGeoJSON(gpqt);
+
+    assert.equal(
+      res.type,
+      'FeatureCollection',
+      'Result is a FeatureCollection',
+    );
+    assert.equal(
+      res.features.length,
+      2,
+      'Result has the correct number of features',
+    );
+    assert.equal(
+      JSON.stringify(res.features[0].geometry.coordinates),
+      `[1,1]`,
+      'Feature 1 has the correct coordinates',
+    );
+    assert.equal(
+      JSON.stringify(res.features[1].geometry.coordinates),
+      `[5,5]`,
+      'Feature 2 has the correct coordinates',
+    );
+  });
 });

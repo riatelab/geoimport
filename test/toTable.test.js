@@ -57,4 +57,31 @@ QUnit.module('toTable', (hooks) => {
       'Header 2 have been detected correctly',
     );
   });
+
+  QUnit.test('from Parquet file (round-trip)', async (assert) => {
+    await loadLib();
+
+    // Start by creating a Parquet file from a table
+    const parquetFile = await geoimport.fromTable(table, 'Parquet');
+
+    // Then convert it back to a table
+    const res = await geoimport.toTable(parquetFile);
+
+    assert.equal(Array.isArray(res), true, 'The returned table is an Array');
+    assert.equal(
+      res.every((a) => typeof a === 'object'),
+      true,
+      'The returned table is an Array of Objects',
+    );
+    assert.equal(
+      res.every((a) => Object.keys(a).length === 3),
+      true,
+      'The returned table has the correct number of columns',
+    );
+    assert.equal(
+      res.length,
+      3,
+      'The returned table has the correct number of entries',
+    );
+  });
 });
